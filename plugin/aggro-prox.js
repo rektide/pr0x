@@ -10,7 +10,7 @@ function recurse( prox){
 function useParentOptions( parent, extra, { recurse: _recurse= true}= {}){
 	// if we are a sub ... sub child of a real prox, point to that real prox, not our parent.
 	// this implies that moving an object will have to re-tree all the children too, so
-	// either don't move objects a lot or disable reucrse
+	// either don't move objects a lot or disable recurse
 	if( _recurse){
 		parent= (typeof _recurse=== "function"? _recurse: recurse)( parent)
 	}

@@ -1,7 +1,7 @@
 var eventEmitter= require("events").EventEmitter,
   meta= require("./enhance.js").meta
 
-if(typeof exports === undefined)
+if(typeof exports === "undefined")
 	exports= {}
 
 var crud= exports.enhance= exports.crud= function(o,opts) {
@@ -16,7 +16,7 @@ var crud= exports.enhance= exports.crud= function(o,opts) {
 
 	if(!ctxFul) {
 		// does not expose request ctx directly, safer-like.
-		chain.set.chain.push(function(){
+		chains.set.chain.push(function(){
 			return !updateOnly ? 
 				function(ctx){var name= ctx.args[1], val= ctx.args[2]
 					evt.emit(o[name]?"update":"create",name,val)
@@ -25,16 +25,16 @@ var crud= exports.enhance= exports.crud= function(o,opts) {
 					evt.emit("update",name,val)
 				}
 		}())
-		chain.delete.chain.push(function(ctx){var name= ctx.args[0], dropped= ctx.result
+		chains.delete.chain.push(function(ctx){var name= ctx.args[0], dropped= ctx.result
 			evt.emit("delete",name,dropped)
 		})
 		if(reads)
-			chain.get.chain.push(function(ctx){var name= ctx.args[0], returned= ctx.result
+			chains.get.chain.push(function(ctx){var name= ctx.args[0], returned= ctx.result
 				evt.emit("read",name,returned)
 			})
 	} else {
 		// simpler path that emits the entire ctx for app to dice and mangle in inadvisable ways
-		chain.set.chain.push(function(){
+		chains.set.chain.push(function(){
 			return !updateOnly ? 
 				function(ctx){var name= ctx.args[1]
 					evt.emit(o[name]?"update":"create",ctx)
@@ -43,11 +43,11 @@ var crud= exports.enhance= exports.crud= function(o,opts) {
 					evt.emit("update",ctx)
 				}
 		}())
-		chain.delete.chain.push(function(ctx){
+		chains.delete.chain.push(function(ctx){
 			evt.emit("delete",ctx)
 		})
 		if(reads)
-			chain.get.chain.push(function(ctx){
+			chains.get.chain.push(function(ctx){
 				evt.emit("read",ctx)
 			})
 

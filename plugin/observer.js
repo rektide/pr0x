@@ -39,13 +39,13 @@ export class Observer{
 		return this.deletePropertyObserver
 	}
 	get defineProperty(){
-		return this.defineProperty
+		return this.definePropertyObserver
 	}
 	get setPrototypeOf(){
-		return this.setPrototypeOf
+		return this.setPrototypeOfObserver
 	}
 	get preventExtensions(){
-		return this.preventExtensions
+		return this.preventExtensionsObserver
 	}
 
 	/**
@@ -54,7 +54,7 @@ export class Observer{
 	observe(callback, acceptList){
 		for( const accept of acceptList){
 			const handlers= this[ accept]|| (this[ accept]= [])
-			handlers.push( callbck)
+			handlers.push( callback)
 		}
 	}
 	constructor ( prox, symbol){
@@ -70,7 +70,7 @@ export class Observer{
 	static uninstall( prox, symbol){
 		const obs= prox[ symbol]
 		if( prox.observe=== obs.observe){
-			// remove our `observe` rom prox.
+			// remove our `observe` from prox.
 			delete prox.observe
 		}
 	}

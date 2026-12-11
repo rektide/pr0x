@@ -27,7 +27,7 @@ export class Manager{
 		// queue work
 		this.queue.push( o)
 	}
-	dispatch( o= this.queue.pop()){
+	dispatch( o= this.queue.shift()){
 		if( !o){
 			// signal to anyone on awaitEmpty
 			if( this.empty){
@@ -38,7 +38,7 @@ export class Manager{
 			return
 		}
 		const val= o()
-		if( val.then){
+		if( val&& val.then){
 			// remember current in-progress task
 			this.current= val
 			// complete async work then go again

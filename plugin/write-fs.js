@@ -60,7 +60,7 @@ export class WriteFs{
 		const
 		  self= cursor.plugin,
 		  [ target, prop, val ]= cursor.inputs
-		if( prop instanceof Symbol){
+		if( typeof prop=== "symbol"){
 			// welp. anyone got any bright ideas?
 			return
 		}

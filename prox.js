@@ -25,7 +25,7 @@ export class Prox extends PhasedMiddleware{
 		this[ $proxied]= new Proxy( target, this)
 	}
 	get target(){
-		return this[ $targe]
+		return this[ $target]
 	}
 	get proxied(){
 		return this[ $proxied]

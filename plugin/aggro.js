@@ -7,7 +7,7 @@ import { writeSuppress, setWriteSuppress} from "./write-fs.js"
 
 
 export function setAggro({ i, inputs, plugin, phasedMiddleware: prox, setOutput, symbol}){
-	const val= inputs[ 2]
+	let val= inputs[ 2]
 	// weed out primitives
 	if( !val){
 		return
@@ -22,7 +22,7 @@ export function setAggro({ i, inputs, plugin, phasedMiddleware: prox, setOutput,
 	  oldCurrentObject= currentObject,
 	  existingProx= val._prox,
 	  existingData= existingProx&& existingProx[ symbol]
-	if( existingData&& existingData.parent=== prox&& existingData.parentKey=== key){
+	if( existingData&& existingData.parent=== prox&& existingData.key=== key){
 		// object already has a prox with the correct location information
 		return
 	}else if(existingProx){
